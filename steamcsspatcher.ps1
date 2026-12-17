@@ -3,19 +3,19 @@ Add-Type -AssemblyName PresentationFramework
 #
 # Path to your Steam css directory, and the css filename
 $css_path = "C:\Program Files (x86)\Steam\steamui\css"
-$css_name = "sp.css"
+$css_name = "chunk~5ad53110ba.css"
 #
 # Get the file contents
 if (Test-Path $css_path\$css_name) {
   $css_input = Get-Content -Raw $css_path\$css_name
   #
   # Text to replace and replacement text, do not remove spaces!
-  $str_whatsnew = "._17uEBe5Ri8TMsnfELvs8-N{box-sizing:border-box;padding-top:16px;padding-bottom:0px;padding-inline-start:24px;padding-inline-end:16px;position:relative;height:324px;overflow:hidden;background-image:linear-gradient(to top, #171d25 0%, #2d333c 80%)}"
-  $str_nowhatsnew = "._17uEBe5Ri8TMsnfELvs8-N{display:none !important;                                                                                                                                                                                                    }"
-  $str_addshelf = "._3SkuN_ykQuWGF94fclHdhJ{box-sizing:border-box;display:flex;color:#a9a9a9}"
-  $str_noaddshelf = "._3SkuN_ykQuWGF94fclHdhJ{display:none !important;                        }"
-  $str_leftcolumn = "._9sPoVBFyE_vE87mnZJ5aB{flex-shrink:0;display:flex;flex-direction:row;min-width:256px;width:272px;max-width:min(50%,100% - 400px);position:relative}"
-  $str_noleftcolumn = "._9sPoVBFyE_vE87mnZJ5aB{flex-shrink:0;display:none;flex-direction:row;min-width:256px;width:272px;max-width:min(50%,100% - 400px);position:relative}"
+  $str_whatsnew = ".txLryFC2Jig-{box-sizing:border-box;padding-top:16px;padding-bottom:0;background-image:linear-gradient(#2d333c 20%,#171d25 100%);height:324px;padding-inline:24px 16px;position:relative;overflow:hidden}"
+  $str_nowhatsnew = ".txLryFC2Jig-{display:none !important;                                                                                                                                                                  }"
+  $str_addshelf = ".E7wIk29vQGI-{box-sizing:border-box;color:#a9a9a9;display:flex}"
+  $str_noaddshelf = ".E7wIk29vQGI-{display:none !important;                        }"
+  $str_leftcolumn = ".uht8-6ZJUF0-{flex-direction:row;flex-shrink:0;width:272px;min-width:256px;max-width:min(50%,100% - 400px);display:flex;position:relative}"
+  $str_noleftcolumn = ".uht8-6ZJUF0-{flex-direction:row;flex-shrink:0;width:272px;min-width:256px;max-width:min(50%,100% - 400px);display:none;position:relative}"
   #
   # Perform the replacements, if needed
   if ($css_input.Contains($str_whatsnew)) {
