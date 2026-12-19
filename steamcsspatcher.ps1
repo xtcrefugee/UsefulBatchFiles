@@ -1,9 +1,29 @@
 # Needed for message boxes
 Add-Type -AssemblyName PresentationFramework
-#
+
+# 32 and 64 bit reg paths
+$regpaths = @(
+    'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam',
+    'HKLM:\SOFTWARE\Valve\Steam'
+)
+
+# test both, break if success
+$steamPath = foreach ($path in $regpaths) {
+    if (Test-Path $path) {
+        Get-ItemPropertyValue -Path $path -Name 'InstallPath' -ErrorAction SilentlyContinue
+        break
+    }
+}
+
+#hurray
+Write-Host('Steam: '+ $steamPath)
+
 # Path to your Steam css directory, and the css filename
-$css_path = "C:\Program Files (x86)\Steam\steamui\css"
+$css_path = $steampath + "\steamui\css"
+Write-Host('Steam CSS: '+ $css_path)
+
 $css_name = "chunk~5ad53110ba.css"
+
 #
 # Get the file contents
 if (Test-Path $css_path\$css_name) {
